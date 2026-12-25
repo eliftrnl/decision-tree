@@ -1,36 +1,29 @@
-name: CI/CD Pipeline
+name: CI
 
 on:
   push:
-    branches: [ main, develop ]
   pull_request:
-    branches: [ main, develop ]
 
 jobs:
-  build:
+  backend:
     runs-on: ubuntu-latest
-
     steps:
-    - uses: actions/checkout@v3
-    
-    - name: Setup .NET
-      uses: actions/setup-dotnet@v3
-      with:
-        dotnet-version: '8.0.x'
-    
-    - name: Setup Node.js
-      uses: actions/setup-node@v3
-      with:
-        node-version: '18'
-    
-    - name: Restore backend dependencies
-      run: cd backend/DecisionTree.Api && dotnet restore
-    
-    - name: Build backend
-      run: cd backend/DecisionTree.Api && dotnet build --no-restore
-    
-    - name: Install frontend dependencies
-      run: cd frontend && npm install
-    
-    - name: Build frontend
-      run: cd frontend && npm run build
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+      - run: dotnet build backend/DecisionTree.Api/DecisionTree.Api.csproj
+
+  frontend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci
+      - run: npm run build
+      - run: npx ng test --watch=false

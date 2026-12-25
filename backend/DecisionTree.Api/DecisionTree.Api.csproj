@@ -22,11 +22,4 @@
     <PackageReference Include="Swashbuckle.AspNetCore" Version="6.4.0" />
   </ItemGroup>
 
-  <!-- Alt klasördeki ayrı projeyi (DecisionTreeApi) bu projeye yanlışlıkla dahil etme -->
-  <ItemGroup>
-    <Compile Remove="DecisionTreeApi/**" />
-    <Content Remove="DecisionTreeApi/**" />
-    <None Remove="DecisionTreeApi/**" />
-  </ItemGroup>
-
 </Project>
