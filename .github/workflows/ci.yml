@@ -7,12 +7,32 @@ on:
 jobs:
   backend:
     runs-on: ubuntu-latest
+    services:
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_ROOT_PASSWORD: ci
+          MYSQL_DATABASE: decision_tree_db
+        ports: ['3306:3306']
+        options: >-
+          --health-cmd="mysqladmin ping" --health-interval=5s --health-retries=20
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-dotnet@v4
         with:
           dotnet-version: '8.0.x'
       - run: dotnet build backend/DecisionTree.Api/DecisionTree.Api.csproj
+      - name: Create the database and read the sample data from the API
+        working-directory: backend/DecisionTree.Api
+        env:
+          ASPNETCORE_ENVIRONMENT: Development
+          ConnectionStrings__Default: Server=127.0.0.1;Database=decision_tree_db;User=root;Password=ci;
+        run: |
+          dotnet tool restore
+          dotnet ef database update
+          dotnet run --no-launch-profile --urls http://localhost:5136 &
+          curl -sf --retry 30 --retry-delay 2 --retry-connrefused localhost:5136/api/decision-trees | jq -e 'length > 0'
+          curl -sf localhost:5136/api/decision-trees/1/data/tables/1/rows | jq -e 'length > 0'
 
   frontend:
     runs-on: ubuntu-latest

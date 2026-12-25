@@ -2,43 +2,57 @@
 
 [![CI](https://github.com/eliftrnl/decision-tree/actions/workflows/ci.yml/badge.svg)](https://github.com/eliftrnl/decision-tree/actions/workflows/ci.yml)
 
-Karar ağaçlarının tablo, kolon ve veri yapısını kod yazmadan yönetmeyi sağlayan full-stack web uygulaması. Veriler Excel, CSV ve JSON olarak içe ve dışa aktarılabilir.
+[Türkçe](README.tr.md)
 
-## Öne çıkanlar
+A full-stack web app to manage the tables, columns and data of decision trees without writing code. Data can be imported and exported as Excel, CSV and JSON.
 
-- **Veri bağımsız tasarım:** Tablo ve kolonlar arayüzden tanımlanır, yeni bir karar ağacı için kod değişikliği gerekmez.
-- **Esnek saklama:** Satır verileri MySQL'in `JSON` kolon tipinde tutulur.
-- **Akıllı Excel içe aktarma:** Satırlar benzersiz kolona göre eşleştirilir, mevcut veri değiştirilebilir veya birleştirilebilir.
-- **Dönüşüm:** Excel ve JSON arasında iki yönlü dönüşüm, CSV içe ve dışa aktarma.
-- **Doğrulama:** Satırlar kolon kurallarına göre kontrol edilir.
+![Data entry](docs/images/data-entry.png)
 
-## Teknolojiler
+<details>
+<summary>More screenshots</summary>
 
-| Katman | Teknoloji |
+![Table management](docs/images/tables.png)
+
+![Column management](docs/images/columns.png)
+
+</details>
+
+## Highlights
+
+- **Data-independent design:** tables and columns are defined in the interface. A new decision tree needs no code change.
+- **Flexible storage:** rows are stored in MySQL's native `JSON` column type.
+- **Smart Excel import:** rows are matched by a unique column. Existing data can be replaced or merged.
+- **Conversion:** two-way conversion between Excel and JSON, plus CSV import and export.
+- **Validation:** rows are checked against the column rules.
+
+## Architecture
+
+```mermaid
+flowchart LR
+    A[Angular app] -->|REST| B[ASP.NET Core API]
+    B --> C[Excel, JSON, validation and conversion services]
+    B --> D[EF Core]
+    D --> E[(MySQL)]
+```
+
+| Layer | Technology |
 |---|---|
 | Backend | C#, ASP.NET Core 8, Entity Framework Core 8 |
 | Frontend | Angular 21, TypeScript, RxJS |
-| Veritabanı | MySQL 8 |
+| Database | MySQL 8 |
 | Excel | ClosedXML, EPPlus |
-| API belgesi | Swagger |
+| API docs | Swagger |
 
-## Ekranlar
+## Getting started
 
-1. **Karar ağaçları:** listeleme, filtreleme, ekleme, düzenleme
-2. **Tablo yönetimi:** girdi ve çıktı tabloları
-3. **Kolon yönetimi:** veri tipi, zorunluluk, sıralama
-4. **Veri girişi:** satır düzenleme, içe ve dışa aktarma
-
-## Kurulum
-
-Gerekenler: .NET 8 SDK, Node.js 22, MySQL 8
+You need the .NET 8 SDK, Node.js 22 and MySQL 8.
 
 ```bash
 git clone https://github.com/eliftrnl/decision-tree.git
 cd decision-tree
 ```
 
-**1. Veritabanı**
+**1. Database**
 
 ```sql
 CREATE DATABASE decision_tree_db CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
@@ -48,7 +62,7 @@ CREATE DATABASE decision_tree_db CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_c
 
 ```bash
 cd backend/DecisionTree.Api
-cp appsettings.Development.example.json appsettings.Development.json   # MySQL şifreni yaz
+cp appsettings.Development.example.json appsettings.Development.json   # add your MySQL password
 dotnet tool restore
 dotnet ef database update
 dotnet run --urls http://localhost:5136
@@ -56,9 +70,9 @@ dotnet run --urls http://localhost:5136
 
 Swagger: http://localhost:5136/swagger
 
-Geliştirme ortamında örnek iş başvurusu verileri otomatik eklenir.
+In development, sample job application data is added automatically.
 
-**3. Frontend** (yeni bir terminalde)
+**3. Frontend** (in a new terminal)
 
 ```bash
 cd frontend
@@ -66,36 +80,22 @@ npm install
 npm start
 ```
 
-Uygulama: http://localhost:4200
+App: http://localhost:4200
 
-## API özeti
+## API overview
 
-| Kaynak | Adres |
+| Resource | Path |
 |---|---|
-| Karar ağaçları | `/api/decision-trees` |
-| Tablolar | `/api/decision-trees/{dtId}/tables` |
-| Kolonlar | `/api/decision-trees/{dtId}/tables/{tableId}/columns` |
-| Satırlar | `/api/decision-trees/{dtId}/data/tables/{tableId}/rows` |
+| Decision trees | `/api/decision-trees` |
+| Tables | `/api/decision-trees/{dtId}/tables` |
+| Columns | `/api/decision-trees/{dtId}/tables/{tableId}/columns` |
+| Rows | `/api/decision-trees/{dtId}/data/tables/{tableId}/rows` |
 | Excel | `/api/decision-trees/{dtId}/data/import-excel`, `export-excel` |
 | CSV | `/api/decision-trees/{dtId}/data/import-csv`, `export-csv` |
 | JSON | `/api/decision-trees/{dtId}/data/generate-json`, `parse-json` |
 
-Örnek istekler: [docs/api-ornekleri.http](docs/api-ornekleri.http)
+Sample requests: [docs/api-ornekleri.http](docs/api-ornekleri.http)
 
-## Proje yapısı
-
-```
-backend/DecisionTree.Api/
-  Controllers/    API uç noktaları
-  Services/       Excel, JSON, doğrulama ve dönüşüm mantığı
-  Entities/       Veritabanı modelleri
-  Migrations/     EF Core migration'ları
-frontend/src/app/
-  pages/          Dört ekranın bileşenleri
-  services/       API servisleri
-docs/             Excel içe aktarma belgeleri ve örnek istekler
-```
-
-## Lisans
+## License
 
 [MIT](LICENSE)

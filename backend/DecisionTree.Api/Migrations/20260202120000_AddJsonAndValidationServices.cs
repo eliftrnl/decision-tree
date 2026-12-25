@@ -1,9 +1,13 @@
 #nullable disable
+using DecisionTree.Api.Data;
+using Microsoft.EntityFrameworkCore.Infrastructure;
 using Microsoft.EntityFrameworkCore.Migrations;
 
 namespace DecisionTree.Api.Migrations
 {
     /// <inheritdoc />
+    [DbContext(typeof(AppDbContext))]
+    [Migration("20260202120000_AddJsonBuilderAndValidationServices")]
     public partial class AddJsonBuilderAndValidationServices : Migration
     {
         /// <inheritdoc />
