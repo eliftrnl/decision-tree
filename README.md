@@ -6,6 +6,8 @@
 
 A full-stack web app to manage the tables, columns and data of decision trees without writing code. Data can be imported and exported as Excel, CSV and JSON.
 
+> Built during my internship at VakıfBank and shared with permission. It is not an official product of the bank. The sample data is made up.
+
 ![Data entry](docs/images/data-entry.png)
 
 <details>

@@ -6,6 +6,8 @@
 
 Karar ağaçlarının tablo, kolon ve veri yapısını kod yazmadan yönetmeyi sağlayan full-stack web uygulaması. Veriler Excel, CSV ve JSON olarak içe ve dışa aktarılabilir.
 
+> VakıfBank'taki stajım sırasında geliştirdim ve izinle paylaşıyorum. Bankanın resmi ürünü değildir. Örnek veriler uydurmadır.
+
 ## Ekran görüntüleri
 
 ![Veri girişi](docs/images/data-entry.png)
